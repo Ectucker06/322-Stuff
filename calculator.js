@@ -1,4 +1,4 @@
-// Arrays to store valid results
+// The start of my makeshift calculator, an array
 let results = [];
 
 document.write("<h2>Calculation Results</h2>");
@@ -16,38 +16,25 @@ while (true) {
     let y = prompt("Enter second number:");
     if (y === null) break;
 
+    //Trying to break the loop
+
     let num1 = parseFloat(x);
     let num2 = parseFloat(y);
     let result;
 
-    // Check for invalid numbers
     if (isNaN(num1) || isNaN(num2)) {
         result = "wrong input number";
-    }
-    else {
+    } else {
         switch (op) {
-            case "+":
-                result = num1 + num2;
-                results.push(result);
-                break;
-            case "-":
-                result = num1 - num2;
-                results.push(result);
-                break;
-            case "*":
-                result = num1 * num2;
-                results.push(result);
-                break;
-            case "/":
-                result = num2 === 0 ? "division by zero" : num1 / num2;
-                if (!isNaN(result)) results.push(result);
-                break;
-            case "%":
-                result = num1 % num2;
-                results.push(result);
-                break;
-            default:
-                result = "computation error";
+            case "+": result = num1 + num2; break;
+            case "-": result = num1 - num2; break;
+            case "*": result = num1 * num2; break;
+            case "/": result = num2 === 0 ? "division by zero" : num1 / num2; break;
+            case "%": result = num1 % num2; break;
+            default: result = "computation error";
+        }
+        if (typeof result === "number") {
+            results.push(result);
         }
     }
 
@@ -61,9 +48,8 @@ while (true) {
 
 document.write("</table>");
 
-// ===============================
-// Summary Table
-// ===============================
+
+//table junk
 
 if (results.length > 0) {
 
